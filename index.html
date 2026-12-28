@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JAGMAAN — Web Developer &amp; AI Automation Specialist</title>
+  <meta
+    name="description"
+    content="JAGMAAN builds modern websites and intelligent AI automation systems for restaurants, cafés, gyms, coaching centres, and local businesses. Build. Automate. Grow."
+  />
+  <meta name="theme-color" content="#f0b52b" />
+  <meta property="og:title" content="JAGMAAN — Build. Automate. Grow." />
+  <meta
+    property="og:description"
+    content="Web Developer & AI Automation Specialist helping local businesses build powerful websites and intelligent AI automation workflows."
+  />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts: Bricolage Grotesque, Instrument Serif, Caveat, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Caveat:wght@500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- Tactile Paper Grain & Ambient Background Layers -->
+  <div class="paper-grain" aria-hidden="true"></div>
+  <canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
+  <div class="bg-grid-overlay" aria-hidden="true"></div>
+
+  <!-- Sticky Navigation Bar -->
+  <header id="navbar" class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand-logo" aria-label="JAGMAAN Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M7 4H17V13.5C17 16.5376 14.5376 19 11.5 19H8.5C6.567 19 5 17.433 5 15.5V14.5"
+              stroke="#171614"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="17" cy="4" r="2.2" fill="#171614" />
+            <circle cx="11.5" cy="11.5" r="2" fill="#171614" />
+          </svg>
+        </span>
+        <span class="brand-wordmark">JAG<span class="accent-char">M</span>AAN</span>
+        <span class="brand-tag">WEB+AI</span>
+      </a>
+
+      <nav class="nav-right" aria-label="Primary Navigation">
+        <div class="nav-links">
+          <a href="#home" class="nav-link active">Home</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#services" class="nav-link">Services</a>
+          <a href="#projects" class="nav-link">Projects</a>
+          <a href="#ai-automation" class="nav-link">AI Automation</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </div>
+        <a href="#contact" class="btn btn-primary btn-sm btn-glow">
+          <span>Let's Talk</span>
+          <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 5l7 7-7 7" />
+          </svg>
+        </a>
+      </nav>
+
+      <button
+        id="hamburgerBtn"
+        class="hamburger"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileDrawer"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <a href="#home" class="mobile-link active">Home</a>
+    <a href="#about" class="mobile-link">About</a>
+    <a href="#services" class="mobile-link">Services</a>
+    <a href="#projects" class="mobile-link">Projects</a>
+    <a href="#ai-automation" class="mobile-link">AI Automation</a>
+    <a href="#contact" class="mobile-link">Contact</a>
+    <a href="#contact" class="btn btn-primary btn-glow mobile-cta">Let's Talk</a>
+  </div>
+
+  <main>
+    <!-- =================================================================
+         HERO SECTION
+         ================================================================= -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badges-row reveal in-view">
+            <div class="status-badge">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>AVAILABLE FOR NEW PROJECTS</span>
+            </div>
+            <span class="tagline-chip">BUILD. AUTOMATE. GROW.</span>
+          </div>
+
+          <h1 class="hero-title reveal in-view delay-1">
+            Building <span class="gradient-text">Websites.</span><br />
+            Automating <span class="gradient-text">Businesses.</span><br />
+            Creating What's Next.
+          </h1>
+
+          <p class="hero-desc reveal in-view delay-2">
+            I'm Jagmaan, a Web Developer and AI Automation Specialist with 2+ years of coding experience. I create modern websites and smart AI-powered systems that help businesses save time, improve customer experiences and grow online.
+          </p>
+
+          <div class="hero-actions reveal in-view delay-2">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore My Work</span>
+              <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary">
+              <span>Let's Build Something</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="hero-highlights reveal in-view delay-3">
+            <div class="hero-stat">
+              <svg class="hero-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" />
+              </svg>
+              <span class="hero-stat-label">2+ Years Coding Experience</span>
+            </div>
+            <div class="hero-stat">
+              <svg class="hero-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="14" rx="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" />
+              </svg>
+              <span class="hero-stat-label">Web Development</span>
+            </div>
+            <div class="hero-stat">
+              <svg class="hero-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+              </svg>
+              <span class="hero-stat-label">AI Automation</span>
+            </div>
+            <div class="hero-stat">
+              <svg class="hero-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 3v18h18" /><path d="m19 9-5 5-4-4-3 3" />
+              </svg>
+              <span class="hero-stat-label">Business Solutions</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Hanging Yellow Studio Keycard -->
+        <div class="hero-visual reveal in-view delay-2" id="heroVisual">
+          <div class="lanyard-rig">
+            <div class="lanyard-strap" aria-hidden="true">
+              <div class="strap-stitch"></div>
+              <span class="strap-print">JAGMAAN · WEB + AI ·</span>
+              <span class="strap-print">AUTOMATION · 2026 ·</span>
+            </div>
+            <div class="lanyard-clasp" aria-hidden="true">
+              <div class="clasp-ring"></div>
+              <div class="clasp-clip"></div>
+            </div>
+
+            <div class="workspace-stage" id="workspaceStage">
+              <div class="studio-keycard" id="studioKeycard">
+                <div class="holo-sheen" aria-hidden="true"></div>
+                <div class="diecut-slot" aria-hidden="true"></div>
+
+                <div class="sk-top">
+                  <span>STUDIO PASS · 01</span>
+                  <span>2026</span>
+                </div>
+
+                <div class="sk-chip-row">
+                  <svg width="46" height="34" viewBox="0 0 46 34" aria-hidden="true">
+                    <rect x="1" y="1" width="44" height="32" rx="6" fill="#F0B52B" stroke="#171614" stroke-width="1.8" />
+                    <path d="M1 12h16M29 12h16M1 22h16M29 22h16M17 1v32M29 1v32" stroke="#171614" stroke-width="1.3" opacity="0.72" />
+                    <rect x="17" y="11" width="12" height="12" rx="2" fill="#FBE6A2" stroke="#171614" stroke-width="1.3" />
+                  </svg>
+                  <svg width="24" height="24" viewBox="0 0 28 28" aria-hidden="true" style="color:#4e4b45;">
+                    <path d="M8 9a8 8 0 0 1 0 10M13 6a12 12 0 0 1 0 16M18 3a16 16 0 0 1 0 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                </div>
+
+                <div class="sk-title">
+                  <div class="sk-label">WEB &amp; AI DEVELOPER</div>
+                  <div class="sk-name">Jagmaan</div>
+                  <div class="sk-role">Websites &amp; Smart Systems</div>
+                </div>
+
+                <div class="sk-code-box" aria-hidden="true">
+                  <div class="sk-code-head">
+                    <i></i><i></i><i></i>
+                    <span>booking-agent.js</span>
+                  </div>
+                  <pre><span class="kw">const</span> agent = <span class="fn">createAI</span>({
+  channel: <span class="str">"whatsapp"</span>,
+  syncTo: <span class="str">"google_sheets"</span>,
+  status: <span class="ok">"24/7_active"</span>
+});<span class="cursor-blink"></span></pre>
+                </div>
+
+                <div class="sk-workflow-row" aria-hidden="true">
+                  <span class="wf-chip">WhatsApp</span>
+                  <span class="wf-arrow">&rarr;</span>
+                  <span class="wf-chip active">AI Agent</span>
+                  <span class="wf-arrow">&rarr;</span>
+                  <span class="wf-chip done">Sheets &#10003;</span>
+                </div>
+
+                <div class="sk-meta-grid">
+                  <div class="barcode" aria-hidden="true"></div>
+                  <span class="sk-tap">&#9679; OPEN FOR WORK</span>
+                </div>
+              </div>
+
+              <div class="float-note" aria-hidden="true">
+                <span>LOCAL BUSINESSES</span>
+                <strong>Built to grow!</strong>
+              </div>
+
+              <div class="desk-sticker" aria-hidden="true">
+                <span>BUILD</span>
+                <strong>AUTOMATE<br />&amp; GROW</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Industries Marquee Strip -->
+    <div class="marquee-strip" aria-label="Industries served">
+      <div class="marquee-track">
+        <span class="marquee-item">Restaurants</span>
+        <span class="marquee-item">Cafés</span>
+        <span class="marquee-item">Gyms &amp; Fitness Studios</span>
+        <span class="marquee-item">Coaching Centres</span>
+        <span class="marquee-item">Retail Shops</span>
+        <span class="marquee-item">Personal Brands</span>
+        <span class="marquee-item">Local Businesses</span>
+        <span class="marquee-item">AI Automation Systems</span>
+        <!-- Duplicate for seamless infinite scroll -->
+        <span class="marquee-item" aria-hidden="true">Restaurants</span>
+        <span class="marquee-item" aria-hidden="true">Cafés</span>
+        <span class="marquee-item" aria-hidden="true">Gyms &amp; Fitness Studios</span>
+        <span class="marquee-item" aria-hidden="true">Coaching Centres</span>
+        <span class="marquee-item" aria-hidden="true">Retail Shops</span>
+        <span class="marquee-item" aria-hidden="true">Personal Brands</span>
+        <span class="marquee-item" aria-hidden="true">Local Businesses</span>
+        <span class="marquee-item" aria-hidden="true">AI Automation Systems</span>
+      </div>
+    </div>
+
+    <!-- =================================================================
+         ABOUT ME SECTION
+         ================================================================= -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span>About Me</span>
+          <h2 class="section-title">More Than Just a <span class="gradient-text">Developer.</span></h2>
+          <p class="section-subtitle">
+            Technology has the power to transform businesses. I enjoy building websites and exploring AI automation to solve real-world business problems. With 2+ years of coding experience, I focus on creating modern digital experiences and practical technology solutions.
+          </p>
+        </div>
+
+        <div class="about-layout">
+          <!-- Developer Profile Card -->
+          <aside class="glass-card spotlight-card profile-card reveal">
+            <div>
+              <div class="profile-top">
+                <div class="profile-avatar" aria-hidden="true">
+                  JG
+                  <span class="online-ring"></span>
+                </div>
+                <div class="profile-heading">
+                  <h3>Jagmaan</h3>
+                  <p>Web Developer &amp; AI Automation Specialist</p>
+                </div>
+              </div>
+
+              <div class="profile-meta" style="margin-top: 26px;">
+                <div class="meta-box">
+                  <span class="meta-label">Name</span>
+                  <span class="meta-value">Jagmaan</span>
+                </div>
+                <div class="meta-box">
+                  <span class="meta-label">Experience</span>
+                  <span class="meta-value">2+ Years Coding</span>
+                </div>
+                <div class="meta-box">
+                  <span class="meta-label">Role</span>
+                  <span class="meta-value">Web &amp; AI Systems</span>
+                </div>
+                <div class="meta-box">
+                  <span class="meta-label">Availability</span>
+                  <span class="meta-value available">Open for Projects</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="stack-title">Core Stack &amp; Automation Tools</div>
+              <div class="tech-pills">
+                <span class="tech-pill">HTML5 / CSS3</span>
+                <span class="tech-pill">JavaScript</span>
+                <span class="tech-pill">React</span>
+                <span class="tech-pill">Node.js</span>
+                <span class="tech-pill">Python</span>
+                <span class="tech-pill">AI Agents</span>
+                <span class="tech-pill">WhatsApp Automation</span>
+                <span class="tech-pill">Google Sheets API</span>
+                <span class="tech-pill">REST Webhooks</span>
+                <span class="tech-pill">UI / UX</span>
+              </div>
+            </div>
+          </aside>
+
+          <!-- 4 Pillar Info Cards -->
+          <div class="about-cards-grid">
+            <article class="glass-card spotlight-card about-card reveal delay-1">
+              <div class="about-card-head">
+                <div class="icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="3" width="20" height="14" rx="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" />
+                  </svg>
+                </div>
+                <span class="card-index">01</span>
+              </div>
+              <h3>Website Development</h3>
+              <p>Fast, responsive, mobile-first websites designed with modern UI/UX to turn local visitors into loyal paying customers.</p>
+            </article>
+
+            <article class="glass-card spotlight-card about-card reveal delay-2">
+              <div class="about-card-head">
+                <div class="icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 8V4H8" /><rect width="16" height="12" x="4" y="8" rx="2" /><path d="M2 14h2M20 14h2M15 13v2M9 13v2" />
+                  </svg>
+                </div>
+                <span class="card-index">02</span>
+              </div>
+              <h3>AI Agent Automation</h3>
+              <p>Smart assistants that reply on WhatsApp, answer FAQs, capture customer leads, and manage bookings around the clock.</p>
+            </article>
+
+            <article class="glass-card spotlight-card about-card reveal delay-1">
+              <div class="about-card-head">
+                <div class="icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                  </svg>
+                </div>
+                <span class="card-index">03</span>
+              </div>
+              <h3>Creative Problem Solving</h3>
+              <p>Every business runs differently — I map your exact bottlenecks and engineer practical, easy-to-manage digital workflows.</p>
+            </article>
+
+            <article class="glass-card spotlight-card about-card reveal delay-2">
+              <div class="about-card-head">
+                <div class="icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                  </svg>
+                </div>
+                <span class="card-index">04</span>
+              </div>
+              <h3>Business Digital Solutions</h3>
+              <p>Connecting websites, Google Sheets, forms, and WhatsApp into one cohesive system built for steady real-world growth.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SERVICES SECTION
+         ================================================================= -->
+    <section id="services" class="section section-alt">
+      <div class="container">
+        <div class="section-header center reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span>My Services</span>
+          <h2 class="section-title">What I Can Build For Your <span class="gradient-text">Business.</span></h2>
+          <p class="section-subtitle">
+            I help restaurants, cafés, gyms, coaching centres and local businesses build a powerful online presence with modern websites and intelligent AI automation systems.
+          </p>
+        </div>
+
+        <!-- Business Type Highlight Switcher -->
+        <div class="industry-switcher reveal" role="tablist" aria-label="Filter recommended services by business type">
+          <button class="filter-btn active" type="button" data-industry="all" role="tab" aria-selected="true">All Solutions</button>
+          <button class="filter-btn" type="button" data-industry="hospitality" role="tab" aria-selected="false">Restaurants &amp; Cafés</button>
+          <button class="filter-btn" type="button" data-industry="fitness" role="tab" aria-selected="false">Gyms &amp; Fitness</button>
+          <button class="filter-btn" type="button" data-industry="education" role="tab" aria-selected="false">Coaching Centres</button>
+          <button class="filter-btn" type="button" data-industry="retail" role="tab" aria-selected="false">Shops &amp; Brands</button>
+        </div>
+        <p id="industryNote" class="industry-note reveal">
+          Showing complete full-stack web &amp; AI automation capabilities tailored for growing local businesses.
+        </p>
+
+        <div class="services-grid">
+          <!-- SERVICE 01 -->
+          <article class="glass-card spotlight-card service-card reveal" data-service-id="web">
+            <div class="service-card-top">
+              <div class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z" /><path d="m2 17 10 5 10-5" /><path d="m2 12 10 5 10-5" />
+                </svg>
+              </div>
+              <span class="service-badge">Service 01</span>
+            </div>
+
+            <div>
+              <h3>Website Development</h3>
+              <p class="service-summary">
+                Custom-built, modern websites engineered to look sharp on every screen and convert local visitors into real inquiries.
+              </p>
+            </div>
+
+            <div>
+              <div class="service-subhead">Built For</div>
+              <div class="business-tags">
+                <span class="business-tag">Restaurants</span>
+                <span class="business-tag">Cafés</span>
+                <span class="business-tag">Gyms</span>
+                <span class="business-tag">Coaching Centres</span>
+                <span class="business-tag">Small Businesses</span>
+                <span class="business-tag">Personal Brands</span>
+                <span class="business-tag">Portfolios</span>
+                <span class="business-tag">Landing Pages</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="service-subhead">Key Features</div>
+              <ul class="feature-list">
+                <li>
+                  <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12" /></svg></span>
+                  <span>Modern UI/UX with startup-grade visual polish</span>
+                </li>
+                <li>
+                  <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12" /></svg></span>
+                  <span>Fully responsive design across phone, tablet &amp; desktop</span>
+                </li>
+                <li>
+                  <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12" /></svg></span>
+                  <span>Fast loading performance &amp; SEO-friendly structure</span>
+                </li>
+                <li>
+                  <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12" /></svg></span>
+                  <span>Direct WhatsApp integration &amp; smart contact forms</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="service-cta">
+              <button type="button" class="service-link-btn" data-prefill-service="Website Development">
+                Request Website Build
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- SERVICE 02 -->
+          <article class="glass-card spotlight-card service-card purple-theme reveal delay-1" data-service-id="ai">
+            <div class="service-card-top">
+              <div class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z" />
+                  <path d="M5 3v4M3 5h4" />
+                </svg>
+              </div>
+              <span class="service-badge">Service 02</span>
+            </div>
+
+            <div>
+              <h3>AI Agent Automation</h3>
+              <p class="service-summary">
+                Automate repetitive customer conversations, bookings, and data entry so your business responds in seconds — 24/7.
+              </p>
+            </div>
+
+            <div>
+              <div class="service-subhead">Automation Services</div>
+              <ul class="feature-list">
+                <li>
+                  <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12" /></svg></span>
+                  <span>AI customer support agents for instant FAQ replies</span>
+                </li>
+                <li>
+                  <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12" /></svg></span>
+                  <span>AI restaurant booking agents &amp; slot handling</span>
+                </li>
+                <li>
+                  <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12" /></svg></span>
+                  <span>WhatsApp automation &amp; order/trial confirmation flows</span>
+                </li>
+                <li>
+                  <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12" /></svg></span>
+                  <span>Automatic booking management &amp; reminders</span>
+                </li>
+                <li>
+                  <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12" /></svg></span>
+                  <span>Customer data collection &amp; Google Sheets integration</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="service-cta">
+              <button type="button" class="service-link-btn" data-prefill-service="AI Agent Automation">
+                Automate My Business
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- SERVICE 03 -->
+          <article class="glass-card spotlight-card service-card cyan-theme reveal delay-2" data-service-id="systems">
+            <div class="service-card-top">
+              <div class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" />
+                </svg>
+              </div>
+              <span class="service-badge">Service 03</span>
+            </div>
+
+            <div>
+              <h3>Business Workflow Systems</h3>
+              <p class="service-summary">
+                End-to-end digital systems linking your website, lead forms, booking sheets, and customer follow-ups seamlessly.
+              </p>
+            </div>
+
+            <div>
+              <div class="service-subhead">What's Included</div>
+              <ul class="feature-list">
+                <li>
+                  <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12" /></svg></span>
+                  <span>Business workflow automation &amp; webhook pipelines</span>
+                </li>
+                <li>
+                  <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12" /></svg></span>
+                  <span>Structured lead capture funnels synced to CRM sheets</span>
+                </li>
+                <li>
+                  <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12" /></svg></span>
+                  <span>QR digital menus, booking links &amp; order routing</span>
+                </li>
+                <li>
+                  <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12" /></svg></span>
+                  <span>Owner summary notifications &amp; clean documentation</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="service-cta">
+              <button type="button" class="service-link-btn" data-prefill-service="Full Website + AI System">
+                Design a Full System
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         PROJECTS SHOWCASE SECTION
+         ================================================================= -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span>Projects Showcase</span>
+          <h2 class="section-title">Selected Work &amp; <span class="gradient-text">Live Concepts.</span></h2>
+          <p class="section-subtitle">
+            Explore interactive website designs and AI automation blueprints built specifically for restaurants, cafés, gyms, coaching centres, and modern local businesses.
+          </p>
+        </div>
+
+        <div class="projects-toolbar reveal">
+          <div class="project-filters" role="tablist" aria-label="Filter projects by category">
+            <button class="filter-btn active" type="button" data-project-filter="all" role="tab" aria-selected="true">All Projects (6)</button>
+            <button class="filter-btn" type="button" data-project-filter="websites" role="tab" aria-selected="false">Websites</button>
+            <button class="filter-btn" type="button" data-project-filter="ai" role="tab" aria-selected="false">AI Automation</button>
+            <button class="filter-btn" type="button" data-project-filter="full" role="tab" aria-selected="false">Full Systems</button>
+          </div>
+          <span class="concept-disclaimer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" /></svg>
+            Concept builds demonstrating real capabilities
+          </span>
+        </div>
+
+        <div id="projectsGrid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         AI AUTOMATION INTERACTIVE LAB
+         ================================================================= -->
+    <section id="ai-automation" class="section section-alt">
+      <div class="container">
+        <div class="section-header center reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span>AI Automation Lab</span>
+          <h2 class="section-title">Watch AI Automation Work in <span class="gradient-text">Real Time.</span></h2>
+          <p class="section-subtitle">
+            Pick a business scenario and simulate how a customer message turns into a verified booking, an instant WhatsApp reply, and a structured Google Sheets entry — automatically.
+          </p>
+        </div>
+
+        <div class="glass-card lab-shell reveal">
+          <div class="lab-controls">
+            <div id="scenarioTabs" class="scenario-tabs" role="tablist" aria-label="AI automation business scenarios"></div>
+            <button id="runSimBtn" type="button" class="btn btn-primary btn-sm btn-glow">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3" /></svg>
+              <span>Run Simulation</span>
+            </button>
+          </div>
+
+          <!-- 5-Node Animated Pipeline -->
+          <div id="pipelineWrap" class="pipeline-wrap" aria-live="polite"></div>
+
+          <!-- Live Chat + Google Sheets Sync Panels -->
+          <div class="lab-panels">
+            <!-- Simulated WhatsApp / AI Agent Chat -->
+            <div class="chat-panel">
+              <div class="panel-header">
+                <div class="panel-header-left">
+                  <div class="panel-avatar" aria-hidden="true">AI</div>
+                  <div>
+                    <strong id="chatBizName">Saffron &amp; Ember AI</strong>
+                    <span>&#9679; Active • Replies instantly</span>
+                  </div>
+                </div>
+                <span id="chatChannelLabel" class="channel-pill">WhatsApp Bot</span>
+              </div>
+
+              <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+
+              <div id="quickPrompts" class="quick-prompts"></div>
+
+              <form id="demoChatForm" class="chat-input-bar" autocomplete="off">
+                <label for="demoChatInput" class="sr-only">Test a message to the AI demo agent</label>
+                <input
+                  id="demoChatInput"
+                  type="text"
+                  placeholder="Try asking: 'Are you open?' or 'Send menu'..."
+                />
+                <button type="submit" class="chat-send-btn" aria-label="Send message">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" />
+                  </svg>
+                </button>
+              </form>
+            </div>
+
+            <!-- Live Google Sheets Output Preview -->
+            <div class="sheet-panel">
+              <div class="panel-header">
+                <div class="panel-header-left">
+                  <div class="panel-avatar" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <rect x="3" y="3" width="18" height="18" rx="2" /><line x1="3" y1="9" x2="21" y2="9" /><line x1="9" y1="21" x2="9" y2="9" />
+                    </svg>
+                  </div>
+                  <div>
+                    <strong id="sheetNameLabel">Reservations_Sheet</strong>
+                    <span>Auto-Synced Database</span>
+                  </div>
+                </div>
+                <span class="channel-pill">Google Sheets</span>
+              </div>
+
+              <div class="sheet-body">
+                <div class="sheet-table-wrap">
+                  <table class="sheet-table">
+                    <thead id="sheetHead"></thead>
+                    <tbody id="sheetBody"></tbody>
+                  </table>
+                </div>
+
+                <div class="sync-log">
+                  <span id="syncStatusText">Click <strong>Run Simulation</strong> to watch a new record sync live.</span>
+                  <span id="syncCount">2 rows</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         HOW WE WORK (PROCESS STRIP)
+         ================================================================= -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header center reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span>Process</span>
+          <h2 class="section-title">From Idea to <span class="gradient-text">Live Growth.</span></h2>
+          <p class="section-subtitle">
+            A clear, collaborative four-step workflow designed to launch your website and AI automations without headaches.
+          </p>
+        </div>
+
+        <div class="process-grid">
+          <article class="glass-card spotlight-card process-step reveal">
+            <div class="process-num">01</div>
+            <h3>Discovery &amp; Goals</h3>
+            <p>We discuss your business, customers, daily bottlenecks, and exactly what your site or AI workflow should achieve.</p>
+          </article>
+          <article class="glass-card spotlight-card process-step reveal delay-1">
+            <div class="process-num">02</div>
+            <h3>Design &amp; Flow Map</h3>
+            <p>I craft the UI layout and map the automation steps — from incoming WhatsApp message to Google Sheets sync.</p>
+          </article>
+          <article class="glass-card spotlight-card process-step reveal delay-2">
+            <div class="process-num">03</div>
+            <h3>Build &amp; Automate</h3>
+            <p>Clean, responsive code meets tested AI prompts, integrations, contact forms, and mobile-first optimization.</p>
+          </article>
+          <article class="glass-card spotlight-card process-step reveal delay-3">
+            <div class="process-num">04</div>
+            <h3>Launch &amp; Handover</h3>
+            <p>We test across devices, deploy live, and I hand over a simple guide so you can track bookings and inquiries easily.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         CONTACT SECTION
+         ================================================================= -->
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <div class="section-header center reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span>Contact</span>
+          <h2 class="section-title">Let's Build Something <span class="gradient-text">Extraordinary.</span></h2>
+          <p class="section-subtitle">
+            Ready to upgrade your business website or automate repetitive inquiries with AI? Tell me about your project and let's make it happen.
+          </p>
+        </div>
+
+        <div class="contact-layout">
+          <!-- Contact Info Card -->
+          <div class="glass-card spotlight-card contact-info-card reveal">
+            <div>
+              <h3>Start a Conversation</h3>
+              <p>Whether you run a restaurant, café, gym, coaching centre, or growing local brand — drop a message and I'll reply with practical ideas and next steps.</p>
+
+              <div class="contact-methods" style="margin-top: 26px;">
+                <div class="contact-method">
+                  <div class="cm-left">
+                    <div class="cm-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                      </svg>
+                    </div>
+                    <div style="min-width:0;">
+                      <span class="cm-label">Email</span>
+                      <span class="cm-value" id="displayEmail">alljagmaan@gmail.com</span>
+                    </div>
+                  </div>
+                  <button type="button" id="copyEmailBtn" class="copy-mini-btn">Copy</button>
+                </div>
+
+                <a id="directWhatsappLink" href="#contact" target="_blank" rel="noopener noreferrer" class="contact-method">
+                  <div class="cm-left">
+                    <div class="cm-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <span class="cm-label">WhatsApp Quick Chat</span>
+                      <span class="cm-value" id="displayWhatsapp">+91 79733 32121</span>
+                    </div>
+                  </div>
+                  <span class="copy-mini-btn">Chat &rarr;</span>
+                </a>
+
+                <div class="contact-method">
+                  <div class="cm-left">
+                    <div class="cm-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
+                      </svg>
+                    </div>
+                    <div>
+                      <span class="cm-label">Response Time</span>
+                      <span class="cm-value">Usually within 24 hours</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="stack-title">Connect Online</div>
+              <div class="social-row">
+                <a id="socialGithub" href="https://github.com/jagmaan-singh" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" />
+                  </svg>
+                </a>
+                <a id="socialLinkedin" href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect width="4" height="12" x="2" y="9" /><circle cx="4" cy="4" r="2" />
+                  </svg>
+                </a>
+                <a id="socialInstagram" href="https://instagram.com/jagmaan_sxngh" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                  </svg>
+                </a>
+                <a id="socialX" href="https://x.com/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="X / Twitter">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4l11.733 16h4.267l-11.733 -16z" /><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project Inquiry Form -->
+          <div class="glass-card spotlight-card contact-form-card reveal delay-1">
+            <form id="contactForm" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="inputName">Your Name *</label>
+                  <input id="inputName" name="name" type="text" placeholder="e.g. Rohan Mehta" required />
+                  <span class="field-err">Please enter your name.</span>
+                </div>
+
+                <div class="field">
+                  <label for="inputContact">Email or WhatsApp *</label>
+                  <input id="inputContact" name="contact" type="text" placeholder="you@business.com or +91..." required />
+                  <span class="field-err">Please share an email or phone number.</span>
+                </div>
+
+                <div class="field">
+                  <label for="inputBusiness">Business Type *</label>
+                  <select id="inputBusiness" name="business" required>
+                    <option value="">Select your business</option>
+                    <option value="Restaurant">Restaurant</option>
+                    <option value="Café">Café</option>
+                    <option value="Gym / Fitness Studio">Gym / Fitness Studio</option>
+                    <option value="Coaching Centre">Coaching Centre</option>
+                    <option value="Retail Shop / Local Brand">Retail Shop / Local Brand</option>
+                    <option value="Personal Brand / Portfolio">Personal Brand / Portfolio</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <span class="field-err">Please choose your business category.</span>
+                </div>
+
+                <div class="field">
+                  <label for="inputService">Service Needed *</label>
+                  <select id="inputService" name="service" required>
+                    <option value="">Select a service</option>
+                    <option value="Website Development">Website Development</option>
+                    <option value="AI Agent Automation">AI Agent Automation</option>
+                    <option value="Full Website + AI System">Full Website + AI System</option>
+                    <option value="WhatsApp & Google Sheets Integration">WhatsApp &amp; Google Sheets Integration</option>
+                    <option value="Consultation / Custom Idea">Consultation / Custom Idea</option>
+                  </select>
+                  <span class="field-err">Please pick a service option.</span>
+                </div>
+
+                <div class="field full">
+                  <label for="inputMessage">Project Details *</label>
+                  <textarea id="inputMessage" name="message" placeholder="Tell me about your goals, timeline, or repetitive tasks you'd like to automate..." required></textarea>
+                  <span class="field-err">Please add a short note about your project.</span>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <span class="form-hint">Generates an instant inquiry brief ready for WhatsApp or Email.</span>
+                <button type="submit" class="btn btn-primary btn-glow">
+                  <span>Send Project Inquiry</span>
+                  <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </form>
+
+            <!-- Confirmation View -->
+            <div id="formSuccess" class="form-success" aria-live="polite">
+              <div class="success-orb" aria-hidden="true">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </div>
+              <h3>Inquiry Brief Ready!</h3>
+              <p id="successSummary">
+                Thanks for reaching out! Choose how you'd like to send your project brief directly to Jagmaan:
+              </p>
+              <div class="success-actions">
+                <a id="sendWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                  Send via WhatsApp
+                </a>
+                <a id="sendEmailBtn" href="#" class="btn btn-secondary btn-sm">
+                  Open Email Draft
+                </a>
+                <button id="resetFormBtn" type="button" class="btn btn-secondary btn-sm">
+                  New Message
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =================================================================
+       FOOTER
+       ================================================================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="brand-logo" aria-label="JAGMAAN">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M7 4H17V13.5C17 16.5376 14.5376 19 11.5 19H8.5C6.567 19 5 17.433 5 15.5V14.5"
+                  stroke="#171614"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle cx="17" cy="4" r="2.2" fill="#171614" />
+                <circle cx="11.5" cy="11.5" r="2" fill="#171614" />
+              </svg>
+            </span>
+            <span class="brand-wordmark">JAG<span class="accent-char">M</span>AAN</span>
+            <span class="brand-tag">WEB+AI</span>
+          </a>
+          <p>Web Developer &amp; AI Automation Specialist helping local businesses turn visitors into customers and automate daily workflows.</p>
+          <span class="footer-tagline">BUILD. AUTOMATE. GROW.</span>
+        </div>
+
+        <div>
+          <h4>Navigation</h4>
+          <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#projects">Projects</a>
+            <a href="#ai-automation">AI Automation</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Services</h4>
+          <div class="footer-links">
+            <a href="#services">Website Development</a>
+            <a href="#services">AI Customer Support Agents</a>
+            <a href="#services">AI Booking Systems</a>
+            <a href="#services">WhatsApp Automation</a>
+            <a href="#services">Google Sheets Integration</a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Industries</h4>
+          <div class="footer-links">
+            <a href="#projects">Restaurants &amp; Cafés</a>
+            <a href="#projects">Gyms &amp; Fitness</a>
+            <a href="#projects">Coaching Centres</a>
+            <a href="#projects">Shops &amp; Local Brands</a>
+            <a href="#projects">Personal Portfolios</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Jagmaan. All rights reserved.</span>
+        <a href="#home" class="back-top-btn">
+          <span>Back to Top</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m18 15-6-6-6 6" /></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div id="projectModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <button id="modalCloseBtn" type="button" class="modal-close" aria-label="Close project details">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+      <img id="modalImg" class="modal-hero-img" src="" alt="" />
+      <div class="modal-body">
+        <div class="modal-head">
+          <span id="modalCategory" class="eyebrow" style="margin-bottom: 6px;"></span>
+          <h3 id="modalTitle"></h3>
+          <p id="modalSummary"></p>
+        </div>
+
+        <div>
+          <div class="service-subhead">Core Capabilities &amp; Features</div>
+          <ul id="modalFeatures" class="feature-list"></ul>
+        </div>
+
+        <div class="modal-workflow-box">
+          <strong>Automation &amp; User Flow</strong>
+          <p id="modalWorkflow"></p>
+        </div>
+
+        <div>
+          <div class="service-subhead">Stack &amp; Approach</div>
+          <div id="modalStack" class="tech-pills"></div>
+        </div>
+
+        <div class="modal-actions">
+          <div class="modal-deliverable">Deliverable: <span id="modalDeliverable"></span></div>
+          <button id="modalInquireBtn" type="button" class="btn btn-primary btn-sm">
+            Build Something Similar
+            <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts (Classic order for seamless file:// AND http:// compatibility) -->
+  <script src="./js/config.js"></script>
+  <script src="./js/data.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
