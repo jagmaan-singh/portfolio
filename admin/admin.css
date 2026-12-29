@@ -30,6 +30,7 @@ body {
     radial-gradient(circle at 90% 85%, rgba(235, 216, 180, 0.45), transparent 40%),
     var(--paper);
 }
+[hidden] { display: none !important; }
 body.modal-open { overflow: hidden; }
 a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; color: inherit; }
