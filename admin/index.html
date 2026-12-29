@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JAGMAAN CRM — Private Admin Dashboard</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#f0b52b" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./admin.css" />
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Topbar -->
+  <header class="admin-topbar">
+    <div class="admin-topbar-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">J</span>
+        <span class="brand-name">JAGMAAN</span>
+        <span class="brand-tag">CRM ADMIN</span>
+      </a>
+      <div class="topbar-actions">
+        <a href="../index.html" class="btn btn-paper btn-sm">&larr; Portfolio</a>
+        <button id="refreshBtn" type="button" class="btn btn-paper btn-sm" hidden>Refresh</button>
+        <button id="logoutBtn" type="button" class="btn btn-ink btn-sm" hidden>Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <!-- Login View (Zero client data exists in HTML; server verifies password) -->
+    <section id="loginView" class="login-shell">
+      <div class="card login-card">
+        <span class="eyebrow">Private Access Only</span>
+        <h1>Client Inquiries <span class="serif-italic">Desk.</span></h1>
+        <p class="muted">
+          Sign in with your admin password to view, filter, and manage leads synced from your private Google Sheet.
+        </p>
+
+        <div id="configWarning" class="alert-box warn" hidden>
+          <strong>Backend Not Connected Yet</strong>
+          <p>
+            Deploy <code>backend/Code.gs</code> as a Google Apps Script Web App and paste the
+            <code>/exec</code> URL into <code>js/config.js</code> (<code>crmApiUrl</code>).
+          </p>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="adminPassword">Admin Password</label>
+            <input
+              id="adminPassword"
+              type="password"
+              placeholder="Enter admin password"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+          <div id="loginError" class="alert-box err" role="alert" hidden></div>
+          <button id="loginBtn" type="submit" class="btn btn-yellow btn-full">
+            Sign In to CRM &rarr;
+          </button>
+        </form>
+
+        <p class="login-footnote">
+          Protected via server-side salted SHA-256 verification and expiring session tokens. No credentials or client data are stored in GitHub.
+        </p>
+      </div>
+    </section>
+
+    <!-- Authenticated CRM Dashboard View -->
+    <section id="dashboardView" class="dash-wrap" hidden>
+      <!-- Summary KPIs -->
+      <div class="kpi-grid">
+        <div class="card kpi-card">
+          <span class="kpi-label">Total Inquiries</span>
+          <strong id="kpiTotal">0</strong>
+        </div>
+        <div class="card kpi-card kpi-yellow">
+          <span class="kpi-label">New Inquiries</span>
+          <strong id="kpiNew">0</strong>
+        </div>
+        <div class="card kpi-card kpi-manila">
+          <span class="kpi-label">In Progress / Active</span>
+          <strong id="kpiActive">0</strong>
+        </div>
+        <div class="card kpi-card kpi-pine">
+          <span class="kpi-label">Completed Projects</span>
+          <strong id="kpiDone">0</strong>
+        </div>
+      </div>
+
+      <!-- Search & Filter Toolbar -->
+      <div class="card toolbar-card">
+        <div class="toolbar-grid">
+          <div class="field">
+            <label for="searchInput">Search</label>
+            <input id="searchInput" type="search" placeholder="Client name, business, ID, email..." />
+          </div>
+          <div class="field">
+            <label for="filterService">Service</label>
+            <select id="filterService">
+              <option value="">All Services</option>
+              <option value="Website Development">Website Development</option>
+              <option value="AI Agent Automation">AI Agent Automation</option>
+              <option value="WhatsApp Automation">WhatsApp Automation</option>
+              <option value="Google Sheets Integration">Google Sheets Integration</option>
+              <option value="Complete Business Automation">Complete Business Automation</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filterBusiness">Business Type</label>
+            <select id="filterBusiness">
+              <option value="">All Types</option>
+              <option value="Restaurant">Restaurant</option>
+              <option value="Café">Café</option>
+              <option value="Gym">Gym</option>
+              <option value="Coaching Centre">Coaching Centre</option>
+              <option value="Retail Shop">Retail Shop</option>
+              <option value="Personal Brand">Personal Brand</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filterStatus">Status</label>
+            <select id="filterStatus">
+              <option value="">All Statuses</option>
+              <option value="New">New</option>
+              <option value="Contacted">Contacted</option>
+              <option value="Discussion Scheduled">Discussion Scheduled</option>
+              <option value="Proposal Sent">Proposal Sent</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+              <option value="Not Interested">Not Interested</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="toolbar-meta">
+          <span id="resultsCount" class="mono-meta">Showing 0 inquiries</span>
+          <div class="toolbar-btns">
+            <button id="clearFiltersBtn" type="button" class="btn btn-paper btn-sm">Clear Filters</button>
+            <button id="exportCsvBtn" type="button" class="btn btn-paper btn-sm">Export CSV</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="dashError" class="alert-box err" role="alert" hidden></div>
+
+      <!-- Inquiries Table -->
+      <div class="card table-card">
+        <div class="table-scroll">
+          <table class="crm-table">
+            <thead>
+              <tr>
+                <th>Inquiry ID</th>
+                <th>Date</th>
+                <th>Client &amp; Business</th>
+                <th>Service</th>
+                <th>Contact</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="inquiriesTbody"></tbody>
+          </table>
+        </div>
+        <div id="emptyState" class="empty-state" hidden>
+          <strong>No inquiries match your current view.</strong>
+          <p>Real client submissions from your portfolio contact form will appear here automatically.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Client Detail & Status Update Drawer Modal -->
+  <div id="detailModal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="detailTitle" hidden>
+    <div class="card modal-box">
+      <button id="closeDetailBtn" type="button" class="modal-close" aria-label="Close client details">&times;</button>
+      <div class="modal-head">
+        <span id="detailId" class="eyebrow">—</span>
+        <h2 id="detailTitle">Client Name</h2>
+        <p id="detailSub" class="muted"></p>
+      </div>
+
+      <div class="modal-body">
+        <div class="detail-grid">
+          <div class="detail-item"><span class="d-label">Submission Date</span><strong id="detailDate">—</strong></div>
+          <div class="detail-item"><span class="d-label">Business Type</span><strong id="detailBizType">—</strong></div>
+          <div class="detail-item"><span class="d-label">Service Required</span><strong id="detailService">—</strong></div>
+          <div class="detail-item"><span class="d-label">Estimated Budget</span><strong id="detailBudget">—</strong></div>
+          <div class="detail-item"><span class="d-label">Email Address</span><strong id="detailEmail">—</strong></div>
+          <div class="detail-item"><span class="d-label">WhatsApp Number</span><strong id="detailWhatsapp">—</strong></div>
+          <div class="detail-item"><span class="d-label">Preferred Contact</span><strong id="detailPref">—</strong></div>
+          <div class="detail-item"><span class="d-label">Business Name</span><strong id="detailBizName">—</strong></div>
+        </div>
+
+        <div class="desc-box">
+          <span class="d-label">Project Description</span>
+          <p id="detailDesc"></p>
+        </div>
+
+        <div class="quick-contact-row">
+          <a id="detailWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-yellow btn-sm">Open WhatsApp Chat</a>
+          <a id="detailMailBtn" href="#" class="btn btn-paper btn-sm">Open Email Draft</a>
+        </div>
+
+        <form id="updateForm" class="update-box">
+          <div class="field">
+            <label for="detailStatusSelect">Update Inquiry Status</label>
+            <select id="detailStatusSelect">
+              <option value="New">New</option>
+              <option value="Contacted">Contacted</option>
+              <option value="Discussion Scheduled">Discussion Scheduled</option>
+              <option value="Proposal Sent">Proposal Sent</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+              <option value="Not Interested">Not Interested</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="detailNotes">Private Follow-up Notes</label>
+            <textarea id="detailNotes" rows="3" maxlength="2500" placeholder="Call summary, quote sent, next follow-up date..."></textarea>
+          </div>
+          <div id="updateStatusMsg" class="mono-meta"></div>
+          <div class="update-actions">
+            <button id="saveUpdateBtn" type="submit" class="btn btn-yellow btn-sm">Save Changes to Sheet</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="../js/config.js"></script>
+  <script src="./admin.js"></script>
+</body>
+</html>
