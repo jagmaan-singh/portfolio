@@ -21,5 +21,9 @@ window.JAGMAAN_CONFIG = {
   // Set to true after running ./copy-assets.ps1 to bundle images inside ./assets/
   useLocalAssets: true,
   localAssetBase: "./assets",
-  generatedAssetBase: "../../brain/427bde82-27b4-4e03-aa9c-8ab809737145"
+  generatedAssetBase: "../../brain/427bde82-27b4-4e03-aa9c-8ab809737145",
+  // Paste your deployed Google Apps Script Web App URL (.../exec) here.
+  // NO secrets or API keys belong in this file — only the public Web App endpoint URL.
+  crmApiUrl: "",
+  adminUrl: "./admin/"
 };
