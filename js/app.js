@@ -531,10 +531,10 @@
           const svcMap = {
             websites: "Website Development",
             ai: "AI Agent Automation",
-            full: "Full Website + AI System"
+            full: "Complete Business Automation"
           };
           prefillContact({
-            service: svcMap[proj.category] || "Full Website + AI System",
+            service: svcMap[proj.category] || "Complete Business Automation",
             message: `Hi Jagmaan, I really liked the "${proj.title}" concept (${proj.typeTag}) and want something similar for my business.`
           });
         }
@@ -790,74 +790,239 @@
   }
 
   // =========================================================================
-  // 9. Contact Form Validation & WhatsApp/Email Brief Generator
+  // 9. Contact Form -> Secure Google Sheets CRM Backend
   // =========================================================================
+  function generateSubmissionId() {
+    if (window.crypto && typeof window.crypto.randomUUID === "function") {
+      return window.crypto.randomUUID();
+    }
+    return "sub_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);
+  }
+
   function initContactForm() {
     const form = document.getElementById("contactForm");
     const success = document.getElementById("formSuccess");
     const resetBtn = document.getElementById("resetFormBtn");
+    const errorBanner = document.getElementById("formErrorBanner");
+    const errorMsg = document.getElementById("formErrorMsg");
+    const retryBtn = document.getElementById("retrySubmitBtn");
+    const submitBtn = document.getElementById("submitInquiryBtn");
+    const submitLabel = document.getElementById("submitBtnLabel");
     if (!form || !success) return;
 
-    function validateField(el) {
+    const inputName = document.getElementById("inputName");
+    const inputEmail = document.getElementById("inputEmail");
+    const inputWhatsapp = document.getElementById("inputWhatsapp");
+    const inputBusinessName = document.getElementById("inputBusinessName");
+    const inputBusiness = document.getElementById("inputBusiness");
+    const inputService = document.getElementById("inputService");
+    const inputBudget = document.getElementById("inputBudget");
+    const inputMessage = document.getElementById("inputMessage");
+    const inputWebsite = document.getElementById("inputWebsite");
+    const errEmail = document.getElementById("errEmail");
+    const errWhatsapp = document.getElementById("errWhatsapp");
+
+    let formLoadedAt = Date.now();
+    let isSubmitting = false;
+    let currentSubmissionId = generateSubmissionId();
+
+    function setFieldError(el, hasError, customMsg, errSpan) {
+      if (!el) return !hasError;
       const wrapper = el.closest(".field");
-      const valid = el.value.trim().length > 0;
-      if (wrapper) wrapper.classList.toggle("error", !valid);
-      return valid;
+      if (wrapper) wrapper.classList.toggle("error", hasError);
+      if (errSpan && customMsg) errSpan.textContent = customMsg;
+      return !hasError;
     }
 
+    function validateAll() {
+      const nameVal = inputName.value.trim();
+      const emailVal = inputEmail.value.trim();
+      const waVal = inputWhatsapp.value.trim();
+      const waDigits = waVal.replace(/\D/g, "");
+      const bizVal = inputBusiness.value;
+      const svcVal = inputService.value;
+      const msgVal = inputMessage.value.trim();
+
+      let ok = true;
+      ok = setFieldError(inputName, nameVal.length < 2) && ok;
+
+      if (!emailVal && !waVal) {
+        ok = setFieldError(inputEmail, true, "Provide an email or WhatsApp number.", errEmail) && ok;
+        ok = setFieldError(inputWhatsapp, true, "Provide a WhatsApp number or email.", errWhatsapp) && ok;
+      } else {
+        const badEmail = emailVal.length > 0 && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal);
+        const badPhone = waVal.length > 0 && (waDigits.length < 7 || waDigits.length > 15);
+        ok = setFieldError(inputEmail, badEmail, "Please enter a valid email address.", errEmail) && ok;
+        ok = setFieldError(inputWhatsapp, badPhone, "Enter a valid WhatsApp number (7-15 digits).", errWhatsapp) && ok;
+      }
+
+      ok = setFieldError(inputBusiness, !bizVal) && ok;
+      ok = setFieldError(inputService, !svcVal) && ok;
+      ok = setFieldError(inputMessage, msgVal.length < 10) && ok;
+      return ok;
+    }
+
+    function buildBriefText(data, refId) {
+      const header = refId ? `Hi Jagmaan,\nRef: ${refId}\n\n` : "Hi Jagmaan,\n\n";
+      return (
+        header +
+        `Name: ${data.clientName}\n` +
+        `Email: ${data.email || "—"}\n` +
+        `WhatsApp: ${data.whatsapp || "—"}\n` +
+        `Business: ${data.businessName || "—"} (${data.businessType})\n` +
+        `Service: ${data.serviceRequired}\n` +
+        `Budget: ${data.budget || "Not specified"}\n` +
+        `Preferred Contact: ${data.preferredContactMethod}\n\n` +
+        `Project Details:\n${data.projectDescription}`
+      );
+    }
+
+    function collectPayload() {
+      const prefEl = form.querySelector('input[name="preferredContactMethod"]:checked');
+      return {
+        action: "inquiry.create",
+        submissionId: currentSubmissionId,
+        elapsedMs: Date.now() - formLoadedAt,
+        website: inputWebsite ? inputWebsite.value : "",
+        clientName: inputName.value.trim(),
+        email: inputEmail.value.trim(),
+        whatsapp: inputWhatsapp.value.trim(),
+        businessName: inputBusinessName ? inputBusinessName.value.trim() : "",
+        businessType: inputBusiness.value,
+        serviceRequired: inputService.value,
+        budget: inputBudget ? inputBudget.value.trim() : "",
+        preferredContactMethod: prefEl ? prefEl.value : "Either",
+        projectDescription: inputMessage.value.trim()
+      };
+    }
+
+    function showError(message, data) {
+      if (!errorBanner) return;
+      errorMsg.textContent = message;
+      const brief = buildBriefText(data, "");
+      const waFallback = document.getElementById("fallbackWaLink");
+      const mailFallback = document.getElementById("fallbackMailLink");
+      if (waFallback) {
+        waFallback.href = `https://wa.me/${CFG.whatsappNumber || "917973332121"}?text=${encodeURIComponent(brief)}`;
+      }
+      if (mailFallback) {
+        mailFallback.href = `mailto:${CFG.email || "alljagmaan@gmail.com"}?subject=${encodeURIComponent("Project Inquiry — " + data.serviceRequired)}&body=${encodeURIComponent(brief)}`;
+      }
+      errorBanner.hidden = false;
+    }
+
+    function setLoading(loading) {
+      isSubmitting = loading;
+      if (submitBtn) {
+        submitBtn.disabled = loading;
+        submitBtn.classList.toggle("is-loading", loading);
+      }
+      if (submitLabel) {
+        submitLabel.textContent = loading ? "Saving Inquiry..." : "Send Project Inquiry";
+      }
+      if (retryBtn) retryBtn.disabled = loading;
+    }
+
+    // Clear inline validation error when user edits a field
     form.querySelectorAll("input, select, textarea").forEach((el) => {
-      el.addEventListener("blur", () => validateField(el));
       el.addEventListener("input", () => {
-        if (el.closest(".field").classList.contains("error")) {
-          validateField(el);
+        const wrapper = el.closest(".field");
+        if (wrapper && wrapper.classList.contains("error")) {
+          wrapper.classList.remove("error");
+        }
+        if (el === inputEmail || el === inputWhatsapp) {
+          if (inputEmail.value.trim() || inputWhatsapp.value.trim()) {
+            const ew = inputEmail.closest(".field");
+            const ww = inputWhatsapp.closest(".field");
+            if (ew && !inputEmail.value.trim()) ew.classList.remove("error");
+            if (ww && !inputWhatsapp.value.trim()) ww.classList.remove("error");
+          }
         }
       });
     });
 
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const fields = Array.from(form.querySelectorAll("input, select, textarea"));
-      const allValid = fields.map(validateField).every(Boolean);
+    async function submitInquiry() {
+      if (isSubmitting) return;
+      if (errorBanner) errorBanner.hidden = true;
 
-      if (!allValid) {
+      if (!validateAll()) {
         const firstErr = form.querySelector(".field.error input, .field.error select, .field.error textarea");
         if (firstErr) firstErr.focus();
-        showToast("Please complete all required fields.");
+        showToast("Please check the highlighted fields.");
         return;
       }
 
-      const name = document.getElementById("inputName").value.trim();
-      const contact = document.getElementById("inputContact").value.trim();
-      const business = document.getElementById("inputBusiness").value;
-      const service = document.getElementById("inputService").value;
-      const message = document.getElementById("inputMessage").value.trim();
+      const payload = collectPayload();
+      const apiUrl = (CFG.crmApiUrl || "").trim();
 
-      const briefText =
-        `Hi Jagmaan,\n\n` +
-        `Name: ${name}\n` +
-        `Contact: ${contact}\n` +
-        `Business Type: ${business}\n` +
-        `Service Needed: ${service}\n\n` +
-        `Project Details:\n${message}`;
+      if (!apiUrl) {
+        showError(
+          "Google Sheets CRM endpoint is not connected yet. Set crmApiUrl in js/config.js after deploying backend/Code.gs, or message directly via WhatsApp / Email below.",
+          payload
+        );
+        return;
+      }
 
-      const waUrl = `https://wa.me/${CFG.whatsappNumber || "917973332121"}?text=${encodeURIComponent(briefText)}`;
-      const mailSubject = encodeURIComponent(`New Project Inquiry — ${service} (${business})`);
-      const mailUrl = `mailto:${CFG.email || "alljagmaan@gmail.com"}?subject=${mailSubject}&body=${encodeURIComponent(briefText)}`;
+      setLoading(true);
+      try {
+        const res = await fetch(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
 
-      document.getElementById("sendWhatsappBtn").href = waUrl;
-      document.getElementById("sendEmailBtn").href = mailUrl;
-      document.getElementById("successSummary").textContent =
-        `Awesome, ${name}! Your "${service}" inquiry for ${business} is formatted and ready. Send it directly via WhatsApp or Email below:`;
+        let result;
+        try {
+          result = await res.json();
+        } catch (parseErr) {
+          throw new Error("Received an unexpected response from the CRM server.");
+        }
 
-      form.style.display = "none";
-      success.classList.add("visible");
-      showToast("Inquiry brief ready to send!");
+        if (!res.ok || !result || result.ok !== true || !result.inquiryId) {
+          throw new Error(
+            (result && result.error) || "Could not confirm your inquiry was saved. Please retry."
+          );
+        }
+
+        const brief = buildBriefText(payload, result.inquiryId);
+        document.getElementById("savedInquiryId").textContent = result.inquiryId;
+        document.getElementById("sendWhatsappBtn").href =
+          `https://wa.me/${CFG.whatsappNumber || "917973332121"}?text=${encodeURIComponent(brief)}`;
+        document.getElementById("sendEmailBtn").href =
+          `mailto:${CFG.email || "alljagmaan@gmail.com"}?subject=${encodeURIComponent(`[${result.inquiryId}] ${payload.serviceRequired}`)}&body=${encodeURIComponent(brief)}`;
+        document.getElementById("successSummary").textContent =
+          `Thank you, ${payload.clientName}! Your "${payload.serviceRequired}" inquiry has been saved to Jagmaan's private CRM (${result.submittedAt || "just now"}). Reference ID: ${result.inquiryId}.`;
+
+        form.style.display = "none";
+        success.classList.add("visible");
+        showToast(`Saved! Ref: ${result.inquiryId}`);
+      } catch (err) {
+        showError(
+          (err && err.message) || "Network error while saving your inquiry. Please retry or use WhatsApp.",
+          payload
+        );
+        showToast("Inquiry not saved — please retry.");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      submitInquiry();
     });
+
+    if (retryBtn) {
+      retryBtn.addEventListener("click", () => submitInquiry());
+    }
 
     if (resetBtn) {
       resetBtn.addEventListener("click", () => {
         form.reset();
         form.querySelectorAll(".field.error").forEach((f) => f.classList.remove("error"));
+        if (errorBanner) errorBanner.hidden = true;
+        currentSubmissionId = generateSubmissionId();
+        formLoadedAt = Date.now();
         success.classList.remove("visible");
         form.style.display = "block";
       });
