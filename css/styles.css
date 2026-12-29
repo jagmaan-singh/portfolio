@@ -2813,3 +2813,148 @@ footer {
     transform: none;
   }
 }
+
+/* ==========================================================================
+   CRM CONTACT FORM EXTENSIONS (preserving yellow paper + ink design)
+   ========================================================================== */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.opt-tag {
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink-muted);
+}
+
+.contact-pref-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pref-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: none;
+  cursor: pointer;
+  transition: background var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.pref-option input {
+  width: auto;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+.pref-option:has(input:checked) {
+  background: var(--yellow);
+  box-shadow: var(--shadow-xs);
+}
+
+.privacy-note {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  max-width: 390px;
+  line-height: 1.45;
+}
+
+.form-error-banner {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #fdece8;
+  border: 2px solid var(--coral);
+  color: #5c1c0f;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-error-banner[hidden] {
+  display: none;
+}
+
+.feb-text strong {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 2px;
+}
+
+.feb-text p {
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.feb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn-spinner {
+  display: none;
+  width: 15px;
+  height: 15px;
+  border: 2.5px solid rgba(23, 22, 20, 0.28);
+  border-top-color: var(--ink);
+  border-radius: 50%;
+  animation: crmSpin 0.7s linear infinite;
+}
+
+.btn.is-loading {
+  opacity: 0.82;
+  pointer-events: none;
+}
+
+.btn.is-loading .btn-spinner {
+  display: inline-block;
+}
+
+.btn.is-loading .arrow-icon {
+  display: none;
+}
+
+.inquiry-ref-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: var(--yellow-soft);
+  border: 2px solid var(--ink);
+  box-shadow: var(--shadow-xs);
+  font-family: var(--font-mono);
+}
+
+.ref-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  font-weight: 700;
+}
+
+.inquiry-ref-box strong {
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+@keyframes crmSpin {
+  to { transform: rotate(360deg); }
+}
