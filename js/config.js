@@ -24,6 +24,6 @@ window.JAGMAAN_CONFIG = {
   generatedAssetBase: "../../brain/427bde82-27b4-4e03-aa9c-8ab809737145",
   // Paste your deployed Google Apps Script Web App URL (.../exec) here.
   // NO secrets or API keys belong in this file — only the public Web App endpoint URL.
-  crmApiUrl: "",
+  crmApiUrl: "https://script.google.com/macros/s/AKfycbwKxJzV7Ctn4G72Cgazj-1w8zpQ_91DW7ZKIAZ_wW_2qmjs--J-rwbxy2QIVIWl-mbiLQ/exec",
   adminUrl: "./admin/"
 };
